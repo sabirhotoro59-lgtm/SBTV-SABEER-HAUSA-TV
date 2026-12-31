@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBTU SABEER HAUSA TV</title>
+<style>
+:root{--bg:#07110b;--panel:#122018;--green:#18a957;--white:#f7fff9;--muted:#a9b8ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}
+header{padding:17px 16px;background:#0d1b12;border-bottom:1px solid #245b39;position:sticky;top:0;z-index:2}
+.brand{font-size:20px;font-weight:900;letter-spacing:.4px;color:#52dc86}.sub{font-size:11px;color:var(--muted);margin-top:3px}
+main{padding:16px;padding-bottom:90px;max-width:850px;margin:auto}.welcome{padding:22px;border-radius:18px;background:linear-gradient(130deg,#125b32,#101b14);margin-bottom:20px}
+.welcome h1{margin:0 0 8px;font-size:25px}.welcome p{color:#e1f4e7;margin:0}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #31533d;background:#0c1710;color:white;margin:7px 0}
+h2{font-size:18px;margin:22px 0 12px}.cats{display:flex;gap:8px;overflow:auto;padding-bottom:8px}
+.cat{white-space:nowrap;background:#183322;color:white;border:1px solid #2d7045;border-radius:30px;padding:9px 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.movie{background:var(--panel);border-radius:13px;overflow:hidden;border:1px solid #203a29}
+.poster{height:155px;background:linear-gradient(135deg,#183d28,#0b1710);display:grid;place-items:center;color:#70d995;font-weight:900;font-size:23px}
+.movie h3{font-size:14px;margin:10px 10px 4px}.movie p{font-size:12px;color:var(--muted);margin:0 10px 10px}
+button{border:0;border-radius:9px;background:var(--green);color:#041109;font-weight:750;padding:10px 13px;cursor:pointer}
+.movie button{margin:0 10px 12px}.panel{background:var(--panel);padding:15px;border:1px solid #254331;border-radius:14px;margin:12px 0}
+.hidden{display:none!important}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0d1a11;border-top:1px solid #285237;display:flex;justify-content:space-around;padding:9px 3px;z-index:3}
+.bottom button{background:transparent;color:#d9e9de;padding:7px 8px;font-size:12px}.bottom button.active{color:#56e28b}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+body.light{--bg:#f3f8f4;--panel:#fff;--white:#102017;--muted:#5b6d61}body.light header,body.light .bottom{background:#e5f2e9}body.light input,body.light select{background:#fff;color:#102017}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:190px}}
+</style></head>
+<body>
+<header><div class="brand">SBTU SABEER HAUSA TV</div><div class="sub">Your Entertainment • Welcome to SBTV</div></header>
+<main>
+<section id="home">
+<div class="welcome"><h1>WELCOME TO SBTV</h1><p>Kalli fina-finai da shirye-shiryen da kake so.</p></div>
+<input id="search" placeholder="Nemo sunan fim..." oninput="renderMovies()">
+<h2>Categories</h2><div class="cats">
+<button class="cat" onclick="setCategory('ALL')">ALL</button>
+<button class="cat" onclick="setCategory('HAUSA FILM')">HAUSA FILM 🎬</button>
+<button class="cat" onclick="setCategory('HAUSA SERIES')">HAUSA SERIES 🎬</button>
+<button class="cat" onclick="setCategory('INDIAN HAUSA')">INDIAN HAUSA 🎬</button>
+<button class="cat" onclick="setCategory('INDIAN SERIES')">INDIAN SERIES 🎬</button>
+<button class="cat" onclick="setCategory('INDIAN MOVIES')">INDIAN MOVIES 🎬</button></div>
+<h2>Sabbin Fina-finai</h2><div id="movieGrid" class="grid"></div>
+</section>
+<section id="series" class="hidden"><h2>SERIES</h2><p class="muted">Jerin shirye-shiryen Series zai bayyana a nan.</p><div id="seriesGrid" class="grid"></div></section>
+<section id="downloads" class="hidden"><h2>DOWNLOADS</h2><p class="muted">Fina-finan da ka sauke za su bayyana a nan.</p></section>
+<section id="me" class="hidden"><h2>ME / PROFILE</h2>
+<div class="panel"><b>My Profile</b><p class="muted">Bayanan asusunka za su bayyana a nan bayan an haɗa tsarin shiga.</p></div>
+<div class="panel"><div class="row"><b>My Subscription</b><span class="muted">Premium status</span></div><p class="muted">Za a nuna kwanakin da suka rage kafin subscription ya ƙare.</p></div>
+<div class="panel"><h3>Settings</h3><label><input type="checkbox" style="width:auto" onchange="document.body.classList.toggle('light',this.checked)"> Kunna Light Mode (kashe don Dark Mode)</label>
+<select><option>Hausa</option><option>English</option><option>Français</option></select>
+<select><option>Green / Black / White</option><option>Red / Black / Gold</option></select></div>
+<div class="panel"><b>Customer Center</b><p class="muted">Tuntuɓi taimako ta WhatsApp.</p></div>
+<div class="panel"><b>Bio / Announcements</b><p class="muted">Sanarwar matsaloli da sabbin bayanai za su bayyana a nan.</p></div>
+<div id="adminEntry" class="panel"><div class="row"><b>ADMIN DASHBOARD</b><button onclick="openAdmin()">Buɗe</button></div><p class="muted">Wannan demo ne kawai; za a kulle shi da ingantaccen admin login kafin wallafa app.</p></div>
+</section>
+<section id="admin" class="hidden"><div class="row"><h2>ADMIN DASHBOARD</h2><button onclick="showPage('me')">Komawa ME</button></div>
+<div class="panel"><h3>Ƙara fim</h3><input id="filmTitle" placeholder="Sunan fim"><select id="filmCategory"><option>HAUSA FILM</option><option>HAUSA SERIES</option><option>INDIAN HAUSA</option><option>INDIAN SERIES</option><option>INDIAN MOVIES</option></select><input id="filmPoster" type="file" accept="image/*"><button onclick="addFilm()">Ajiye fim</button><p class="muted">A wannan gwaji poster da fim suna cikin wannan browser kawai; ba su zama online ga sauran users ba tukuna.</p></div>
+<h2>Jerin fina-finan da aka saka</h2><div id="adminList"></div>
+</section>
+</main>
+<nav class="bottom">
+<button class="active" onclick="showPage('home',this)">⌂<br>HOME</button>
+<button onclick="showPage('home',this);document.getElementById('search').focus()">⌕<br>SEARCH</button>
+<button onclick="showPage('series',this)">▣<br>SERIES</button>
+<button onclick="showPage('downloads',this)">↓<br>DOWNLOAD</button>
+<button onclick="showPage('me',this)">☻<br>ME</button>
+</nav>
+<footer>© 2026 SBTU SABEER HAUSA TV</footer>
+<script>
+let movies=[],activeCategory='ALL';
+function showPage(id,btn){['home','series','downloads','me','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');}
+function setCategory(c){activeCategory=c;renderMovies()}
+function renderMovies(){let q=(document.getElementById('search')?.value||'').toLowerCase();let list=movies.filter(m=>(activeCategory==='ALL'||m.category===activeCategory)&&m.title.toLowerCase().includes(q));document.getElementById('movieGrid').innerHTML=list.length?list.map((m,i)=>`<article class="movie"><div class="poster">${m.poster?`<img src="${m.poster}" style="width:100%;height:100%;object-fit:cover">`:'SBTV'}</div><h3>${safe(m.title)}</h3><p>${safe(m.category)}</p><button onclick="alert('Za a haɗa video player bayan an shirya video hosting.')">Kalli Yanzu</button></article>`).join(''):'<p class="muted">Babu fim a wannan rukuni tukuna.</p>';renderAdmin()}
+function renderAdmin(){document.getElementById('adminList').innerHTML=movies.length?movies.map((m,i)=>`<div class="panel row"><span>${safe(m.title)} · ${safe(m.category)}</span><button onclick="deleteFilm(${i})">Goge</button></div>`).join(''):'<p class="muted">Ba a saka fim ba tukuna.</p>'}
+function addFilm(){let title=document.getElementById('filmTitle').value.trim(),category=document.getElementById('filmCategory').value,file=document.getElementById('filmPoster').files[0];if(!title){alert('Rubuta sunan fim.');return}let save=poster=>{movies.unshift({title,category,poster});document.getElementById('filmTitle').value='';document.getElementById('filmPoster').value='';renderMovies();alert('An saka fim a wannan browser na gwaji.')};if(file){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}else save('')}
+function deleteFilm(i){if(confirm('A goge wannan fim?')){movies.splice(i,1);renderMovies()}}
+function openAdmin(){alert('Wannan dashboard na gwaji ne. Kada a saka bayanan sirri tukuna. Za mu ƙara admin login mai tsaro daga baya.');showPage('admin')}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderMovies();
+</script></body></html>
